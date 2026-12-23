@@ -1,9 +1,6 @@
 ---
 name: glidegrail
-description: >-
-  ServiceNow coding standards. Use whenever writing, reviewing, or refactoring ServiceNow
-  code or config: GlideRecord, Script Includes, Business Rules, Client Scripts, UI Policies,
-  GlideAjax, Flow Designer, ACLs, Service Catalog, Service Portal, REST and integrations, ATF.
+description: "ServiceNow coding standards. Use whenever writing, reviewing, or refactoring ServiceNow code or config: GlideRecord, Script Includes, Business Rules, Client Scripts, UI Policies, GlideAjax, Flow Designer, ACLs, Service Catalog, Service Portal, REST and integrations, ATF."
 ---
 
 # GlideGrail — ServiceNow Coding Standards

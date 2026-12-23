@@ -66,6 +66,53 @@ exact location per tool is below.
 Each tool supports more than one of the three patterns — pick based on how guaranteed you
 need the standards to be present versus how much context you want to spend.
 
+### ServiceNow Build Agent
+
+GlideGrail runs natively in Build Agent as one short rule and eight topic skills. The rule loads
+on every turn. Build Agent loads a skill when the task needs it.
+
+**You need** Australia Patch 5 or later, Build Agent, and the admin role.
+
+**Install it one of three ways:**
+
+- **Update set (most admins):**
+  1. Download the update set XML from the
+     [latest release](https://github.com/bikemeardsley/GlideGrail.md/releases/latest).
+  2. In your instance, open **System Update Sets → Retrieved Update Sets** and choose
+     **Import Update Set from XML**.
+  3. Open the imported set, then **Preview** and **Commit** it.
+- **Copy and paste (nothing to install):** in **Build Agent → Settings**, add
+  [`rule.md`](./servicenow/src/instructions/rule.md) under **Rules**, and any of the
+  [`glidegrail_*.md`](./servicenow/src/instructions/) files under **Skills**.
+  - Name each skill after its file, because the rule looks for those names.
+  - Copy each description from
+    [`instructions.now.ts`](./servicenow/src/fluent/instructions.now.ts). Build Agent uses it to
+    pick a skill.
+  - Always include `glidegrail_foundations`. The rule falls back to it.
+- **ServiceNow SDK:** clone this repo, then run these in `servicenow/`:
+
+  ```bash
+  npm install
+  npx now-sdk auth --add https://<your-instance>.service-now.com --type basic --alias <alias>
+  npx now-sdk build
+  npx now-sdk install --auth <alias>
+  ```
+
+**After installing:**
+
+- **Reload Studio.** An open Studio tab keeps the old list.
+- **Check the list** in **Build Agent → Settings → Rules / Skills**. GlideGrail uses 1 of the 5
+  instance rule slots and 8 of the 50 skill slots.
+- **Set your own prefix** by adding a one-line rule, such as `PREFIX is ACME.` Don't edit the
+  GlideGrail rule.
+- **Turn off a skill you don't want** in the same panel.
+- **Keep Applies To on Instance.** ServiceNow documents that Autonomous Engineer uses the same
+  rules and skills, and that its background workers skip Application-level ones. We haven't
+  tested it.
+
+The rule and skills guide Build Agent. They don't block code that breaks a standard, so review
+what it writes.
+
 ### Claude — claude.ai (web / desktop / mobile)
 - **Plugin:** Customize → Plugins → **Add → Add marketplace** → enter
   `bikemeardsley/GlideGrail.md` → install. See the update note [above](#ship-it-as-a-skill-recommended).

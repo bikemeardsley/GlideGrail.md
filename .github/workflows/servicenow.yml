@@ -1,0 +1,20 @@
+# The Build Agent skills in servicenow/ are generated from skills/glidegrail/GlideGrail.md. This fails when they are
+# out of date. To fix it, run `python3 servicenow/scripts/split.py` and commit the result.
+name: servicenow
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - run: python3 servicenow/scripts/split.py
+      - name: The committed skills match GlideGrail.md
+        run: |
+          git add --intent-to-add servicenow/src/instructions
+          git diff --exit-code -- servicenow/src/instructions

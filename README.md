@@ -27,6 +27,17 @@ Cursor, Cline, Roo Code, JetBrains, Microsoft 365 Copilot, Open WebUI) actually 
 
 Equally useful as a human reference or a review checklist.
 
+## In ServiceNow Build Agent
+
+GlideGrail runs natively in ServiceNow Build Agent, as one short rule and eight topic skills. The
+rule loads on every turn. Build Agent loads a skill when the task needs it.
+
+Install the update set from the [latest release](https://github.com/bikemeardsley/GlideGrail.md/releases/latest),
+or copy and paste the text. Steps: [USAGE.md](./USAGE.md#servicenow-build-agent).
+
+In a small test (11 replies, one instance, one model), Build Agent looked for an existing Script
+Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
+
 ## Quick start
 
 **Setting this up in your assistant?** See [USAGE.md](./USAGE.md) for step-by-step setup for every

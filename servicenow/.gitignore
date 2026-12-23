@@ -1,0 +1,8 @@
+# Built or downloaded, never committed. The update set XML goes on the GitHub release.
+node_modules/
+package-lock.json
+dist/
+target/
+.now/
+*.zip
+*.xml

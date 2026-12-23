@@ -12,6 +12,7 @@ GlideGrail.md is a single markdown reference (~28,000 words / ~47K tokens). If y
 
 - [USAGE.md](https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/USAGE.md): step-by-step setup for each assistant (Claude, ChatGPT, Codex, GitHub Copilot, Microsoft 365 Copilot, Cursor, Cline, Roo Code, JetBrains, Gemini, Open WebUI) and which load method to use
 - [SKILL.md](https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/skills/glidegrail/SKILL.md): the agent-skill wrapper used by skill installs in Claude, Codex, Gemini CLI, Cursor, Copilot, Cline, Roo Code, Junie, and Open WebUI
+- [ServiceNow Build Agent app](https://github.com/bikemeardsley/GlideGrail.md/tree/main/servicenow): the same standards as one rule and eight skills that run natively in ServiceNow Build Agent; install steps are in USAGE.md
 
 ## Optional
 

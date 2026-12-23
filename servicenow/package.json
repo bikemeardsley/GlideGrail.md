@@ -1,0 +1,14 @@
+{
+    "name": "glidegrail-native",
+    "version": "3.0.0",
+    "description": "GlideGrail ServiceNow standards for Build Agent",
+    "license": "CC-BY-4.0",
+    "scripts": {
+        "split": "python3 scripts/split.py",
+        "build": "now-sdk build"
+    },
+    "devDependencies": {
+        "@servicenow/sdk": "4.15.0",
+        "@servicenow/glide": "27.0.5"
+    }
+}

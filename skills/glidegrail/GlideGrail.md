@@ -784,6 +784,7 @@ Hiding a field with either method does **not** clear its value — see the gotch
 - Must be a **class**, not a standalone function
 - Carries a [class-level JSDoc header](#script-include-class-headers) stating what the class owns and when to call it, and a `type` property matching the class name
 - Avoid generic names (e.g. `AbcUtils`) — name reflects the target table or responsibility
+- Leave a table's scope prefix out of the class name — `sn_customerservice_case` is `SNCaseService`
 - No `eval`; no hardcoded sys_ids
 - Single responsibility — separate functions for reusability across server-side components
 - **Always call Script Includes with the scope prefix** — `new global.SNIncidentService()`, `new x_vaultflip.VaultService()` — even from within the same scope. Cross-scope calls *require* the prefix and fail without it (often silently, or with a misleading error that points nowhere near the real cause); prefixing everywhere costs nothing, makes every call site unambiguous about where the class lives, and means code keeps working when it is copied into another scope's context (flows, fix scripts, background scripts). This includes the platform's own baseline helpers — see [Global helpers need the `global.` prefix](#global-helpers-need-the-global-prefix).
