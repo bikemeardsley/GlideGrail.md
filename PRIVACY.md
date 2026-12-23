@@ -21,7 +21,7 @@ collects no personal data, and nothing you do with it reaches the author.
 ## Third parties
 
 Downloading GlideGrail, or installing it from a directory such as GitHub,
-the Claude plugin directory, skills.sh, Smithery, cursor.directory or the
+the Claude plugin directory, skills.sh, cursor.directory or the
 Open WebUI community hub, is governed by that service's own privacy policy.
 So is the AI assistant you use it with.
 
