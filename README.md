@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="./skills/glidegrail/GlideGrail.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="banner.png"><img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/cover.gif" alt="GlideGrail: ServiceNow coding standards for humans and AI agents. A human face and a pixel face look at each other, and the space between them is a golden grail."></picture></a>
+  <a href="./skills/glidegrail/GlideGrail.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="banner.png"><img src="cover.gif" alt="GlideGrail: ServiceNow coding standards for humans and AI agents. A human face and a pixel face look at each other, and the space between them is a golden grail."></picture></a>
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@ Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="choose-your-agent.png">
-    <img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
+    <img src="choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
   </picture>
 </p>
 
@@ -142,7 +142,7 @@ appreciated!
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="start-screen.png">
-    <img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/start-screen.gif" width="640" alt="GlideGrail start screen: a developer in a headset and hoodie and a robot face each other across a golden grail. Press start. 2 player co-op.">
+    <img src="start-screen.gif" width="640" alt="GlideGrail start screen: a developer in a headset and hoodie and a robot face each other across a golden grail. Press start. 2 player co-op.">
   </picture>
 </p>
 
