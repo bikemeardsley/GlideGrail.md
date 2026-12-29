@@ -21,6 +21,10 @@
   <a href="https://www.als.net/donate/"><img src="https://img.shields.io/badge/Donate-ALS_Research-blueviolet" alt="Donate to ALS research"></a>
 </p>
 
+**Getting AI to build something on ServiceNow is the easy part. Getting it to build like a ServiceNow
+expert is the hard part.** GlideGrail gives people and agents the same standards to work from, to help
+keep the code consistent and the bar high. It guides the agent, so still review what it writes.
+
 Most ServiceNow best practice material is scattered across community posts, docs, tribal
 knowledge, or just not widely known, and written to be read by a human. [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) consolidates years of experience and common rules
 into a single reference written to be consumed by a model: concrete, directive, and
