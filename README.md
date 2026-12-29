@@ -6,8 +6,8 @@
   <a href="https://github.com/bikemeardsley/GlideGrail.md/releases/latest"><img src="https://img.shields.io/github/v/release/bikemeardsley/GlideGrail.md?logo=github&color=181717" alt="Latest release"></a>
   <a href="USAGE.md#servicenow-build-agent"><img src="https://img.shields.io/badge/ServiceNow_Build_Agent-update_set-62D84E?labelColor=111111" alt="ServiceNow Build Agent update set"></a>
   <a href="https://claude.ai/plugins/id/d15c3952-960a-4c3b-96ba-69e49a7a2c62%40anthropic-plugin-directory?via=directory"><img src="https://img.shields.io/badge/Claude-directory-D97757?labelColor=111111&logo=claude&logoColor=D97757" alt="In the Claude plugin directory"></a>
-  <a href="https://skills.sh/bikemeardsley/GlideGrail.md/glidegrail"><img src="https://img.shields.io/badge/skills.sh-111111" alt="On skills.sh"></a>
-  <a href="https://cursor.directory/plugins/glidegrail-servicenow-coding-standards"><img src="https://img.shields.io/badge/cursor.directory-111111?logo=cursor&logoColor=white" alt="On cursor.directory"></a>
+  <a href="https://www.skills.sh/bikemeardsley/glidegrail.md"><img src="https://img.shields.io/badge/skills.sh-111111" alt="On skills.sh"></a>
+  <a href="https://grok-build.directory/plugins/glidegrail-servicenow-coding-standards"><img src="https://img.shields.io/badge/grok--build.directory-111111?logo=cursor&logoColor=white" alt="On grok-build.directory"></a>
   <a href="USAGE.md#gemini--antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3186FF?labelColor=111111&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEyIDE3IDg2IDgwIj48cGF0aCBkPSJNODkuNyA5My43YzQuNjcgMy41IDExLjY3IDEuMTcgNS4yNS01LjI1Qzc1LjcgNjkuNzggNzkuNzggMTguNDUgNTUuODcgMTguNDVTMzYuMDMgNjkuNzggMTYuNzggODguNDVjLTcgNyAuNTggOC43NSA1LjI1IDUuMjVDNDAuMTIgODEuNDUgMzguOTUgNTkuODYgNTUuODcgNTkuODZTNzEuNjIgODEuNDUgODkuNyA5My43WiIgZmlsbD0iIzMxODZGRiIvPjxtYXNrIGlkPSJtIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIxMyIgeT0iMTgiIHdpZHRoPSI4NSIgaGVpZ2h0PSI3OCI%2BPHBhdGggZD0iTTg5LjcgOTMuN2M0LjY3IDMuNSAxMS42NyAxLjE3IDUuMjUtNS4yNUM3NS43IDY5Ljc4IDc5Ljc4IDE4LjQ1IDU1Ljg3IDE4LjQ1UzM2LjAzIDY5Ljc4IDE2Ljc4IDg4LjQ1Yy03IDcgLjU4IDguNzUgNS4yNSA1LjI1QzQwLjEyIDgxLjQ1IDM4Ljk1IDU5Ljg2IDU1Ljg3IDU5Ljg2UzcxLjYyIDgxLjQ1IDg5LjcgOTMuN1oiIGZpbGw9IiNmZmYiLz48L21hc2s%2BPGcgbWFzaz0idXJsKCNtKSI%2BPGcgZmlsdGVyPSJ1cmwoI2EpIj48ZWxsaXBzZSBjeD0iOTYuNDkiIGN5PSIzNS4xMiIgcng9IjI5LjUiIHJ5PSIzMC4xNSIgdHJhbnNmb3JtPSJyb3RhdGUoNzYuOTIgOTYuNDkgMzUuMTIpIiBmaWxsPSIjRkM0MTNEIi8%2BPC9nPjxnIGZpbHRlcj0idXJsKCNiKSI%2BPGVsbGlwc2UgY3g9IjkuMDMiIGN5PSI0MS42NiIgcng9IjMwLjgzIiByeT0iMzkuOTQiIHRyYW5zZm9ybT0icm90YXRlKDc0LjEzIDkuMDMgNDEuNjYpIiBmaWxsPSIjMDBCOTVDIi8%2BPC9nPjxnIGZpbHRlcj0idXJsKCNjKSI%2BPGVsbGlwc2UgY3g9Ijc1Ljc1IiBjeT0iMTA0LjgyIiByeD0iMjkuMDIiIHJ5PSIyNy45NCIgdHJhbnNmb3JtPSJyb3RhdGUoNzYuOTIgNzUuNzUgMTA0LjgyKSIgZmlsbD0iIzMxODZGRiIvPjwvZz48ZyBmaWx0ZXI9InVybCgjZCkiPjxlbGxpcHNlIGN4PSIzMy41NyIgY3k9IjM1LjQiIHJ4PSIzMy41NyIgcnk9IjM1LjQiIHRyYW5zZm9ybT0ibWF0cml4KC0uNDEgLjkxMiAtLjkxMiAtLjQxIDEwMS4yNSAtMTUuMTcpIiBmaWxsPSIjRkJCQzA0Ii8%2BPC9nPjwvZz48ZGVmcz48ZmlsdGVyIGlkPSJhIiB4PSIyOCIgeT0iLTMzIiB3aWR0aD0iMTM3IiBoZWlnaHQ9IjEzNiIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOC44Ii8%2BPC9maWx0ZXI%2BPGZpbHRlciBpZD0iYiIgeD0iLTYzIiB5PSItMjMiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTI5IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE2Ii8%2BPC9maWx0ZXI%2BPGZpbHRlciBpZD0iYyIgeD0iMTYiIHk9IjQ0IiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjEyMSIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxNS4yIi8%2BPC9maWx0ZXI%2BPGZpbHRlciBpZD0iZCIgeD0iLTgiIHk9Ii02MSIgd2lkdGg9IjEyNyIgaGVpZ2h0PSIxMjQiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI%2BPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTMuOCIvPjwvZmlsdGVyPjwvZGVmcz48L3N2Zz4%3D" alt="Antigravity plugin"></a>
   <br>
   <a href="https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7"><img src="https://img.shields.io/badge/Open_WebUI-filter-111111?labelColor=ffffff&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEzMCAxNjcgMjIzIDE2NSI%2BPGNpcmNsZSBjeD0iMjEyLjUiIGN5PSIyNDkuNSIgcj0iNjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIzMyIvPjxyZWN0IHg9IjMyMCIgeT0iMTY3IiB3aWR0aD0iMzMiIGhlaWdodD0iMTY1Ii8%2BPC9zdmc%2B" alt="Open WebUI filter on the community hub"></a>
@@ -25,7 +25,7 @@ Most ServiceNow best practice material is scattered across community posts, docs
 knowledge, or just not widely known, and written to be read by a human. [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) consolidates years of experience and common rules
 into a single reference written to be consumed by a model: concrete, directive, and
 specific enough to change what your AI assistant (Claude, ChatGPT, Codex, Gemini, Antigravity, Copilot,
-Cursor, Cline, Roo Code, JetBrains, Microsoft 365 Copilot, Open WebUI) actually produces.
+Cursor / Grok Build, Cline, Roo Code, JetBrains, Microsoft 365 Copilot, Open WebUI) actually produces.
 
 Equally useful as a human reference or a review checklist.
 
@@ -45,13 +45,13 @@ Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="choose-your-agent.png">
-    <img src="choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
+    <img src="choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor / Grok Build, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
   </picture>
 </p>
 
 **Setting this up in your assistant?** See [USAGE.md](./USAGE.md) for step-by-step setup for every
-tool (Claude, ChatGPT, Codex, GitHub Copilot, Microsoft 365 Copilot, Cursor, Cline, Roo Code,
-JetBrains, Gemini, Antigravity, Open WebUI), and which load method to use for each.
+tool (Claude, ChatGPT, Codex, GitHub Copilot, Microsoft 365 Copilot, Cursor / Grok Build, Cline,
+Roo Code, JetBrains, Gemini, Antigravity, Open WebUI), and which load method to use for each.
 
 The quickest installs:
 
@@ -64,7 +64,7 @@ The quickest installs:
 `bikemeardsley/GlideGrail.md`, and install **glidegrail**. Third-party marketplaces don't
 auto-update by default; see [USAGE.md](./USAGE.md#ship-it-as-a-skill-recommended) to turn it on.
 
-**Cursor** - install from [cursor.directory](https://cursor.directory/plugins/glidegrail-servicenow-coding-standards).
+**Cursor / Grok Build** - install from [grok-build.directory](https://grok-build.directory/plugins/glidegrail-servicenow-coding-standards).
 
 **Optional companion — live ServiceNow docs, no setup:** a separate plugin,
 [`servicenow-docs`](https://github.com/bikemeardsley/claude-servicenow-docs), gives Claude
@@ -102,7 +102,7 @@ One canonical folder, [`skills/glidegrail/`](./skills/glidegrail/), feeds every 
 assistant gets the same standards:
 
 <p align="center">
-  <img src="distribution.png" alt="Diagram: the skills/glidegrail folder feeds six channels. The update set (one rule, eight skills) reaches ServiceNow Build Agent. The Claude marketplace plugin reaches Claude Code and claude.ai. The Antigravity plugin reaches Gemini / Antigravity. skills.sh and cursor.directory reach Codex, Cursor, Copilot, Cline, Roo Code and Junie. The Open WebUI hub (filter, tool or skill) reaches Open WebUI. llms.txt and AGENTS.md reach any agent that can read the web.">
+  <img src="distribution.png" alt="Diagram: the skills/glidegrail folder feeds six channels. The update set (one rule, eight skills) reaches ServiceNow Build Agent. The Claude marketplace plugin reaches Claude Code and claude.ai. The Antigravity plugin reaches Gemini / Antigravity. skills.sh and grok-build.directory reach Codex, Copilot, Cursor / Grok Build, Cline, Roo Code and Junie. The Open WebUI hub (filter, tool or skill) reaches Open WebUI. llms.txt and AGENTS.md reach any agent that can read the web.">
 </p>
 
 ## What's inside

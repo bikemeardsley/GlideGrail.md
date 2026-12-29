@@ -21,7 +21,7 @@ Almost every tool reduces to one of these:
 For a doc this size, a **skill** is the best home: the model reads only a short description
 until your prompt looks like ServiceNow work, then loads the full standards on demand — so it
 costs almost nothing in context until it's actually needed. The same skill works across
-Claude Code, Claude.ai, Codex, Antigravity CLI, Cursor, Copilot, Cline, Roo Code, Junie, and Open WebUI.
+Claude Code, Claude.ai, Codex, Antigravity CLI, Copilot, Cursor / Grok Build, Cline, Roo Code, Junie, and Open WebUI.
 
 **Easiest — install as a plugin.** In **Claude Code**:
 
@@ -167,14 +167,17 @@ what it writes.
 - Requires an M365 Copilot license, and agent creation can be admin-restricted — if
   **New agent** is missing, ask your tenant admin.
 
-### Cursor
+### Cursor / Grok Build
+Cursor became the Grok Build desktop app in November 2026. It still uses the `.cursor/` folders.
+
 - **Plugin:** install from the
-  [cursor.directory listing](https://cursor.directory/plugins/glidegrail-servicenow-coding-standards).
+  [grok-build.directory listing](https://grok-build.directory/plugins/glidegrail-servicenow-coding-standards).
 - **Skill (recommended for a manual setup):** copy `skills/glidegrail/` to
   `.cursor/skills/glidegrail/` (or `.agents/skills/`, or `~/.cursor/skills/` for all
-  projects). Cursor also reads `.claude/skills/` and `.codex/skills/`.
+  projects). The app also reads `.claude/skills/` and `.codex/skills/`. For the app and the
+  Grok Build terminal together, use `~/.agents/skills/`, which both read.
 - **Project rule (`.mdc`):** create `.cursor/rules/glidegrail.mdc` as an **Apply
-  Intelligently** rule — set `alwaysApply: false`, write a clear `description` (Cursor uses it
+  Intelligently** rule — set `alwaysApply: false`, write a clear `description` (the app uses it
   to decide when to load), and point the body at your copy of `GlideGrail.md`. A plain `.md`
   file in `.cursor/rules/` is ignored — it needs the `.mdc` extension. Don't use
   `alwaysApply: true`: at ~47K tokens it would blow the context budget every turn.
@@ -260,7 +263,7 @@ Ollama models, OpenRouter, anything), with no model cooperation needed.
   [llms.txt](https://llmstxt.org/) index that links straight to the raw standards — and
   follow the standards link before writing ServiceNow code.
 - Drop an **`AGENTS.md`** at the repo root pointing to
-  [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) — Codex, Cursor, Copilot, Cline, Junie, Zed, Jules,
+  [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) — Codex, Copilot, Cursor / Grok Build, Cline, Junie, Zed, Jules,
   Devin, Amp, and most other agents read it. A ready-made copy lives at
   [`templates/AGENTS.md`](./templates/AGENTS.md): copy it in, set your `PREFIX`, done.
   Otherwise the universal fallback always works: load the markdown as a system/context

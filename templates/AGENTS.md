@@ -1,7 +1,7 @@
 <!--
   GlideGrail AGENTS.md template — copy this file to the ROOT of your
-  ServiceNow project repo. Codex, Cursor, Copilot, Cline, Junie, Zed, Jules, Devin, Amp, and most
-  coding agents read AGENTS.md automatically. Replace <YOUR_PREFIX> below,
+  ServiceNow project repo. Codex, Copilot, Cursor / Grok Build, Cline, Junie, Zed, Jules, Devin,
+  Amp, and most coding agents read AGENTS.md automatically. Replace <YOUR_PREFIX> below,
   and save a copy of GlideGrail.md at docs/GlideGrail.md (or change that
   path below). Delete this comment block after copying.
 -->
