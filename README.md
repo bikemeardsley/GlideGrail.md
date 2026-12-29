@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="./skills/glidegrail/GlideGrail.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="banner.png"><img src="cover.gif" alt="GlideGrail: ServiceNow coding standards for humans and AI agents. A human face and a pixel face look at each other, and the space between them is a golden grail."></picture></a>
+  <a href="./skills/glidegrail/GlideGrail.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/banner.png"><img src="images/cover.gif" alt="GlideGrail: ServiceNow coding standards for humans and AI agents. A human face and a pixel face look at each other, and the space between them is a golden grail."></picture></a>
 </p>
 
 <p align="center">
@@ -44,8 +44,8 @@ Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="choose-your-agent.png">
-    <img src="choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor / Grok Build, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/choose-your-agent.png">
+    <img src="images/choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor / Grok Build, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
   </picture>
 </p>
 
@@ -102,7 +102,7 @@ One canonical folder, [`skills/glidegrail/`](./skills/glidegrail/), feeds every 
 assistant gets the same standards:
 
 <p align="center">
-  <img src="distribution.png" alt="Diagram: the skills/glidegrail folder feeds six channels. The update set (one rule, eight skills) reaches ServiceNow Build Agent. The Claude marketplace plugin reaches Claude Code and claude.ai. The Antigravity plugin reaches Gemini / Antigravity. skills.sh and grok-build.directory reach Codex, Copilot, Cursor / Grok Build, Cline, Roo Code and Junie. The Open WebUI hub (filter, tool or skill) reaches Open WebUI. llms.txt and AGENTS.md reach any agent that can read the web.">
+  <img src="images/distribution.png" alt="Diagram: the skills/glidegrail folder feeds six channels. The update set (one rule, eight skills) reaches ServiceNow Build Agent. The Claude marketplace plugin reaches Claude Code and claude.ai. The Antigravity plugin reaches Gemini / Antigravity. skills.sh and grok-build.directory reach Codex, Copilot, Cursor / Grok Build, Cline, Roo Code and Junie. The Open WebUI hub (filter, tool or skill) reaches Open WebUI. llms.txt and AGENTS.md reach any agent that can read the web.">
 </p>
 
 ## What's inside
@@ -143,8 +143,8 @@ appreciated!
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="start-screen.png">
-    <img src="start-screen.gif" width="640" alt="GlideGrail start screen: a developer in a headset and hoodie and a robot face each other across a golden grail. Press start. 2 player co-op.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/start-screen.png">
+    <img src="images/start-screen.gif" width="640" alt="GlideGrail start screen: a developer in a headset and hoodie and a robot face each other across a golden grail. Press start. 2 player co-op.">
   </picture>
 </p>
 

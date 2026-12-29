@@ -5,7 +5,7 @@ name: claude-directory
 on:
   push:
     branches: [main]
-    paths: ['skills/**', '.claude-plugin/plugin.json', icon.png, LICENSE, PRIVACY.md, TERMS.md, .github/workflows/claude-directory.yml]
+    paths: ['skills/**', '.claude-plugin/plugin.json', images/icon.png, LICENSE, PRIVACY.md, TERMS.md, .github/workflows/claude-directory.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
       - run: |
           rm -rf out/skills
           cp -r skills LICENSE PRIVACY.md TERMS.md out/
-          cp .claude-plugin/plugin.json icon.png out/.claude-plugin/
+          cp .claude-plugin/plugin.json images/icon.png out/.claude-plugin/
           cd out
           git add -A
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
