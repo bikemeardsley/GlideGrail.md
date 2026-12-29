@@ -7,5 +7,9 @@
     "url": "https://github.com/bikemeardsley"
   },
   "homepage": "https://github.com/bikemeardsley/GlideGrail.md",
+  "documentationUrl": "https://github.com/bikemeardsley/GlideGrail.md/blob/main/USAGE.md",
+  "supportUrl": "https://github.com/bikemeardsley/GlideGrail.md/issues",
+  "privacyPolicyUrl": "https://github.com/bikemeardsley/GlideGrail.md/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/bikemeardsley/GlideGrail.md/blob/main/TERMS.md",
   "license": "CC-BY-4.0"
 }

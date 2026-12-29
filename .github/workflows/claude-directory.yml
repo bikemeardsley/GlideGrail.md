@@ -1,0 +1,31 @@
+# The Claude plugin directory follows the claude-directory branch, not main: it refuses a repo that also holds scripts,
+# TypeScript or an AGENTS.md. The branch holds only the plugin. This copies the plugin there when main changes it; the
+# branch's README.md (the text on the directory page) is edited on the branch itself.
+name: claude-directory
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**', '.claude-plugin/plugin.json', icon.png, LICENSE, PRIVACY.md, TERMS.md, .github/workflows/claude-directory.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: claude-directory
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: claude-directory
+          path: out
+      - run: |
+          rm -rf out/skills
+          cp -r skills LICENSE PRIVACY.md TERMS.md out/
+          cp .claude-plugin/plugin.json icon.png out/.claude-plugin/
+          cd out
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Copied from main at ${GITHUB_SHA::7}"
+          git push
