@@ -1,6 +1,6 @@
 # Using GlideGrail.md with your AI tools
 
-[`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) is just a markdown file — wiring it into
+[`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) is just a markdown file. Wiring it into
 an assistant always comes down to "load it as context, and tell the model to follow it." But
 *how* you load it matters, because the same file behaves differently depending on the
 mechanism, and this doc is large (~28,000 words, roughly **47K tokens**). This guide covers
@@ -12,25 +12,27 @@ Almost every tool reduces to one of these:
 
 | Pattern | How the model sees it | Context cost | Presence | Best for |
 |---|---|---|---|---|
-| **Always-on instructions file** | Full text injected into **every** request | High — paid every turn | Guaranteed | Short rule sets; IDE agents |
+| **Always-on instructions file** | Full text injected into **every** request | High, paid every turn | Guaranteed | Short rule sets; IDE agents |
 | **Skill ([`SKILL.md`](./skills/glidegrail/SKILL.md))** | ~100 tokens until the model decides it's relevant, then loads on demand | Low and elastic | On-demand | **Large references like this one**; multi-tool setups |
 | **Retrieval / knowledge base / project context** | Only the chunks matching your prompt are pulled in | Low | Probabilistic | Chat apps (Claude / ChatGPT / Gemini) |
 
 ## Ship it as a skill (recommended)
 
 For a doc this size, a **skill** is the best home: the model reads only a short description
-until your prompt looks like ServiceNow work, then loads the full standards on demand — so it
+until your prompt looks like ServiceNow work, then loads the full standards on demand, so it
 costs almost nothing in context until it's actually needed. The same skill works across
 Claude Code, Claude.ai, Codex, Antigravity CLI, Copilot, Cursor / Grok Build, Cline, Roo Code, Junie, and Open WebUI.
 
-**Easiest — install as a plugin.** In **Claude Code**:
+**Easiest: install as a plugin.** In **Claude Code**:
 
 ```bash
 /plugin marketplace add bikemeardsley/GlideGrail.md
 /plugin install glidegrail@glidegrail
 ```
 
-In **claude.ai** (web or desktop app):
+In **claude.ai** (web or desktop app), open the [Claude directory listing](https://claude.ai/plugins/id/d15c3952-960a-4c3b-96ba-69e49a7a2c62%40anthropic-plugin-directory?via=directory)
+and choose **Add**. New releases show up there once Anthropic has reviewed them. To get them sooner,
+add this repo as a marketplace instead:
 
 1. Open **Customize → Plugins**, then click **Add → Add marketplace**.
 2. Enter `bikemeardsley/GlideGrail.md` and install the **glidegrail** plugin.
@@ -42,14 +44,14 @@ Updates are **not** automatic for third-party marketplaces. In Claude Code, turn
 `/plugin` → **Marketplaces → Enable auto-update**, or run `claude plugin update glidegrail@glidegrail`.
 In claude.ai, use **Check for updates** or turn on **Sync automatically** for the marketplace.
 
-**Antigravity CLI — install as a plugin:**
+**Antigravity CLI:** install as a plugin:
 
 ```bash
 agy plugin install https://github.com/bikemeardsley/GlideGrail.md
 ```
 
-**Any other tool — use the skill folder directly.** The skill lives at
-[`skills/glidegrail/`](./skills/glidegrail/) — [`SKILL.md`](./skills/glidegrail/SKILL.md) and
+**Any other tool: use the skill folder directly.** The skill lives at
+[`skills/glidegrail/`](./skills/glidegrail/), with [`SKILL.md`](./skills/glidegrail/SKILL.md) and
 [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) together:
 
 ```
@@ -63,7 +65,7 @@ exact location per tool is below.
 
 ## Per-tool setup
 
-Each tool supports more than one of the three patterns — pick based on how guaranteed you
+Each tool supports more than one of the three patterns. Pick based on how guaranteed you
 need the standards to be present versus how much context you want to spend.
 
 ### ServiceNow Build Agent
@@ -113,26 +115,29 @@ on every turn. Build Agent loads a skill when the task needs it.
 The rule and skills guide Build Agent. They don't block code that breaks a standard, so review
 what it writes.
 
-### Claude — claude.ai (web / desktop / mobile)
-- **Plugin:** Customize → Plugins → **Add → Add marketplace** → enter
+### claude.ai (web / desktop / mobile)
+- **Claude directory (easiest):** open the
+  [listing](https://claude.ai/plugins/id/d15c3952-960a-4c3b-96ba-69e49a7a2c62%40anthropic-plugin-directory?via=directory)
+  and choose **Add**.
+- **Marketplace plugin:** Customize → Plugins → **Add → Add marketplace** → enter
   `bikemeardsley/GlideGrail.md` → install. See the update note [above](#ship-it-as-a-skill-recommended).
 - **Skill upload (all plans):** Customize → Skills → **+ → Create skill → Upload a skill** →
   the zipped `glidegrail/` folder. Needs **Code execution and file creation** on under
   Settings → Capabilities. Loads on demand in any chat.
 - **Project knowledge:** create a Project, add `GlideGrail.md` to its knowledge, and add
-  *"For any ServiceNow code, follow GlideGrail.md"* to the Project instructions — grounds
+  *"For any ServiceNow code, follow GlideGrail.md"* to the Project instructions. That grounds
   every chat in that Project.
 
 ### Claude Code
 - **Plugin (recommended):** `/plugin marketplace add bikemeardsley/GlideGrail.md` then
   `/plugin install glidegrail@glidegrail`. Loads on demand; enable auto-update for the
   marketplace in `/plugin` → Marketplaces (off by default for third-party ones). There's also an
-  optional `servicenow-docs` plugin in a separate marketplace — see
-  [Companion plugin](#companion-plugin--live-servicenow-docs) at the end of this doc.
+  optional `servicenow-docs` plugin in a separate marketplace: see
+  [Companion plugin](#companion-plugin-live-servicenow-docs) at the end of this doc.
 - **Skill folder (manual):** copy `skills/glidegrail/` into `.claude/skills/` (shared via the
   repo) or `~/.claude/skills/` (personal, all projects).
 - **`CLAUDE.md` pointer:** add *"For all ServiceNow code, follow GlideGrail.md"* and keep the
-  doc in the repo. `CLAUDE.md` is injected every turn, so point — don't paste the whole doc.
+  doc in the repo. `CLAUDE.md` is injected every turn, so point to the doc instead of pasting it.
 
 ### ChatGPT (app)
 - **Project:** upload [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) and add *"Follow
@@ -142,17 +147,17 @@ what it writes.
 ### OpenAI Codex
 - **Skill (recommended):** copy `skills/glidegrail/` to `.agents/skills/glidegrail/` in the
   repo (Codex scans from the working directory up to the repo root) or `~/.agents/skills/`.
-- **`AGENTS.md` pointer:** Codex reads `AGENTS.md` at the repo root — add a line directing it
+- **`AGENTS.md` pointer:** Codex reads `AGENTS.md` at the repo root. Add a line directing it
   to [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md).
 
 ### GitHub Copilot
 - **Repo-wide:** create `.github/copilot-instructions.md` with *"For ServiceNow code, follow
-  GlideGrail.md."* Applies in Copilot Chat, agent mode, the cloud agent, and CLI — but **not**
+  GlideGrail.md."* Applies in Copilot Chat, agent mode, the cloud agent, and CLI, but **not**
   inline ghost-text completions.
 - **Path-scoped:** add `.github/instructions/servicenow.instructions.md` with an `applyTo:`
   glob so it loads only for matching files (e.g. `**/*.{js,xml}`).
-- **Skill:** copy `skills/glidegrail/` to `.github/skills/glidegrail/` — activates only when
-  the task matches, the lightest-context option if your repo isn't ServiceNow-only.
+- **Skill:** copy `skills/glidegrail/` to `.github/skills/glidegrail/`. It activates only when
+  the task matches: the lightest-context option if your repo isn't ServiceNow-only.
 
 ### Microsoft 365 Copilot
 - **Custom agent (agent builder):** in Copilot chat, choose **New agent** in the left pane →
@@ -162,9 +167,9 @@ what it writes.
   supported upload type), point at a copy in SharePoint/OneDrive, or add
   `https://github.com/bikemeardsley/GlideGrail.md` as a website source (website sources allow
   at most two path levels, so a raw file URL won't work). Retrieval is chunk-based like a
-  ChatGPT Project — relevant sections are pulled per prompt. Once it works, share the agent
+  ChatGPT Project: relevant sections are pulled per prompt. Once it works, share the agent
   with your team.
-- Requires an M365 Copilot license, and agent creation can be admin-restricted — if
+- Requires an M365 Copilot license, and agent creation can be admin-restricted. If
   **New agent** is missing, ask your tenant admin.
 
 ### Cursor / Grok Build
@@ -177,9 +182,9 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
   projects). The app also reads `.claude/skills/` and `.codex/skills/`. For the app and the
   Grok Build terminal together, use `~/.agents/skills/`, which both read.
 - **Project rule (`.mdc`):** create `.cursor/rules/glidegrail.mdc` as an **Apply
-  Intelligently** rule — set `alwaysApply: false`, write a clear `description` (the app uses it
+  Intelligently** rule: set `alwaysApply: false`, write a clear `description` (the app uses it
   to decide when to load), and point the body at your copy of `GlideGrail.md`. A plain `.md`
-  file in `.cursor/rules/` is ignored — it needs the `.mdc` extension. Don't use
+  file in `.cursor/rules/` is ignored: it needs the `.mdc` extension. Don't use
   `alwaysApply: true`: at ~47K tokens it would blow the context budget every turn.
 
 ### Cline / Roo Code
@@ -188,7 +193,7 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
   also works). Loads only when the task matches.
 - **Rules-folder pointer:** create `.clinerules/glidegrail.md` (Cline) or
   `.roo/rules/glidegrail.md` (Roo Code) in your project. Rules files are injected into
-  **every** request, so at ~47K tokens don't paste the doc itself — point instead:
+  **every** request, so at ~47K tokens don't paste the doc itself. Point instead:
 
   ```markdown
   For any ServiceNow code, follow docs/GlideGrail.md. Read only the sections you
@@ -199,12 +204,12 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
   ```
 
   Both tools can read a vendored copy of the doc from the repo on demand, which also works
-  fully offline — a good fit if you're pairing them with local models via Open WebUI/Ollama.
+  fully offline. That's a good fit if you're pairing them with local models via Open WebUI/Ollama.
 
 ### JetBrains (AI Assistant / Junie)
-- **Junie — skill (recommended):** copy `skills/glidegrail/` to `.junie/skills/glidegrail/`
+- **Junie skill (recommended):** copy `skills/glidegrail/` to `.junie/skills/glidegrail/`
   or `.agents/skills/glidegrail/`. Works in the Junie CLI and the IDE plugin.
-- **Junie — pointer:** put the same short pointer text as the Cline example above in
+- **Junie pointer:** put the same short pointer text as the Cline example above in
   `.junie/AGENTS.md` or the root `AGENTS.md` (see [`templates/AGENTS.md`](./templates/AGENTS.md)).
   `.junie/guidelines.md` still works but is the legacy location. Point, don't paste.
 - **AI Assistant:** add the pointer as a project rule (Settings → Tools → AI Assistant →
@@ -212,13 +217,13 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
   the repo and attach it to chats with the file-context picker when working on ServiceNow code.
 
 ### Gemini / Antigravity
-- **Antigravity CLI — plugin (recommended):** one command installs this repo as a plugin with
+- **Antigravity CLI plugin (recommended):** one command installs this repo as a plugin with
   the skill:
   ```bash
   agy plugin install https://github.com/bikemeardsley/GlideGrail.md
   ```
   Already have the Gemini CLI extension? `agy plugin import gemini` converts it.
-- **Gemini CLI — extension (companies only):** Google
+- **Gemini CLI extension (companies only):** Google
   [moved free, Pro and Ultra accounts to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
   on June 18, 2026. Gemini CLI still works with a Gemini Code Assist Standard or Enterprise
   license, or a legacy paid API or Vertex key:
@@ -226,29 +231,29 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
   gemini extensions install https://github.com/bikemeardsley/GlideGrail.md --auto-update
   ```
   Gemini loads the bundled skill on demand. Without `--auto-update`, update by hand with
-  `gemini extensions update glidegrail`. No build step — it's pure markdown.
-- **Gemini CLI — manual (same licenses):** copy `skills/glidegrail/` to `.gemini/skills/glidegrail/`.
-- **Gemini app — Gem:** create a Gem, add *"Follow GlideGrail.md for all ServiceNow code"* to
+  `gemini extensions update glidegrail`. No build step: it's pure markdown.
+- **Gemini CLI by hand (same licenses):** copy `skills/glidegrail/` to `.gemini/skills/glidegrail/`.
+- **Gemini app:** create a Gem, add *"Follow GlideGrail.md for all ServiceNow code"* to
   its instructions, and upload [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) as a
   context file.
 
 ### Open WebUI
 
-Open WebUI gets its own mechanism — a **Filter function** that runs in the platform's request
+Open WebUI gets its own mechanism: a **Filter function** that runs in the platform's request
 pipeline, so the standards are injected automatically for **any** model you serve (local
 Ollama models, OpenRouter, anything), with no model cooperation needed.
 
-- **Filter — automatic enforcement (recommended; requires admin):** install
+- **Filter for automatic enforcement (recommended; requires admin):** install
   [GlideGrail ServiceNow Coding Standards Enforcement](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7)
   from the community hub, **Enable** it,
   toggle **Global**. It detects ServiceNow topics and injects only the relevant standards
   sections; non-ServiceNow chats are untouched. On a ServiceNow-dedicated instance or model,
   set the `assume_servicenow_context` valve to `true`; for small local models lower
   `char_budget`.
-- **Tool — on-demand lookup (optional companion):** install
+- **Tool for on-demand lookup (optional companion):** install
   [GlideGrail ServiceNow Coding Standards Lookup](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99)
   so models with solid function-calling can pull specific sections mid-chat
-  (`get_glidegrail_guidance("acl debugging")`). Don't rely on it alone for enforcement —
+  (`get_glidegrail_guidance("acl debugging")`). Don't rely on it alone for enforcement:
   many local models never call tools.
 - **No admin rights? Skill:** install the
   [GlideGrail skill](https://openwebui.com/posts/glidegrail_d3af0156) from the community hub. The model loads the standards on demand; needs native function calling.
@@ -257,31 +262,31 @@ Ollama models, OpenRouter, anything), with no model cooperation needed.
   attach it to a custom model with an instruction to follow it.
 
 ### Any other assistant
-- **Fetch by URL (`llms.txt`) — no install:** any agent with web access can pull the
+- **Fetch by URL (`llms.txt`), no install:** any agent with web access can pull the
   standards on demand. Tell it to fetch
-  `https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/llms.txt` — an
-  [llms.txt](https://llmstxt.org/) index that links straight to the raw standards — and
+  `https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/llms.txt` (an
+  [llms.txt](https://llmstxt.org/) index that links straight to the raw standards) and
   follow the standards link before writing ServiceNow code.
 - Drop an **`AGENTS.md`** at the repo root pointing to
-  [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) — Codex, Copilot, Cursor / Grok Build, Cline, Junie, Zed, Jules,
+  [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md). Codex, Copilot, Cursor / Grok Build, Cline, Junie, Zed, Jules,
   Devin, Amp, and most other agents read it. A ready-made copy lives at
   [`templates/AGENTS.md`](./templates/AGENTS.md): copy it in, set your `PREFIX`, done.
   Otherwise the universal fallback always works: load the markdown as a system/context
   instruction and tell the model to follow it before writing ServiceNow code.
 
-## Companion plugin — live ServiceNow docs
+## Companion plugin: live ServiceNow docs
 
 `GlideGrail.md` is the judgment layer: *how* you want ServiceNow code written. It works on its
 own. If you also want the agent to check *what the platform actually does*, there's a separate,
 independent plugin for that: **[`servicenow-docs`](https://github.com/bikemeardsley/claude-servicenow-docs)**.
 
 It bundles the Fetch MCP server plus a skill that reads ServiceNow's official documentation
-live from GitHub — the [`ServiceNow/ServiceNowDocs`](https://github.com/ServiceNow/ServiceNowDocs)
+live from GitHub: the [`ServiceNow/ServiceNowDocs`](https://github.com/ServiceNow/ServiceNowDocs)
 repo, which publishes the AI Platform docs as one Markdown file per topic with an `llms.txt`
 index. The agent reads the index, fetches the one or two topics it needs, and cites them.
 Nothing is cloned or downloaded, and there is nothing to keep in sync.
 
-**Prerequisite — `uv`.** The Fetch server launches via `uvx`, so `uv` must be installed. It
+**Prerequisite: `uv`.** The Fetch server launches via `uvx`, so `uv` must be installed. It
 provisions its own Python, so Python is not a separate prerequisite.
 
 - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -295,7 +300,7 @@ Reopen your terminal afterwards so `uvx` lands on `PATH`, and check with `uvx --
 /plugin install servicenow-docs@servicenow-docs
 ```
 
-Restart Claude, then run `/mcp` — a `fetch` server should be listed and connected. If it
+Restart Claude, then run `/mcp`. A `fetch` server should be listed and connected. If it
 isn't, `uv` is almost certainly missing or not yet on `PATH`. The first launch is slower while
 `uvx` downloads and caches the server.
 

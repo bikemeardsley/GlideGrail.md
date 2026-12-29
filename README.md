@@ -41,9 +41,6 @@ rule loads on every turn. Build Agent loads a skill when the task needs it.
 Install the update set from the [latest release](https://github.com/bikemeardsley/GlideGrail.md/releases/latest),
 or copy and paste the text. Steps: [USAGE.md](./USAGE.md#servicenow-build-agent).
 
-In a small test (11 replies, one instance, one model), Build Agent looked for an existing Script
-Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
-
 ## Quick start
 
 <p align="center">
@@ -59,50 +56,51 @@ Roo Code, JetBrains, Gemini, Antigravity, Open WebUI), and which load method to 
 
 The quickest installs:
 
-**Claude Code** - install as a plugin:
+**claude.ai (web or desktop app):** open the [Claude directory listing](https://claude.ai/plugins/id/d15c3952-960a-4c3b-96ba-69e49a7a2c62%40anthropic-plugin-directory?via=directory)
+and choose **Add**. New releases show up there once Anthropic has reviewed them. To get them sooner,
+add this repo as a marketplace instead: [USAGE.md](./USAGE.md#ship-it-as-a-skill-recommended).
+
+**Claude Code:** install as a plugin:
 ```bash
 /plugin marketplace add bikemeardsley/GlideGrail.md
 /plugin install glidegrail@glidegrail
 ```
-**claude.ai (web or desktop app)** - open **Customize → Plugins → Add → Add marketplace**, enter
-`bikemeardsley/GlideGrail.md`, and install **glidegrail**. Third-party marketplaces don't
-auto-update by default; see [USAGE.md](./USAGE.md#ship-it-as-a-skill-recommended) to turn it on.
 
-**Cursor / Grok Build** - install from [grok-build.directory](https://grok-build.directory/plugins/glidegrail-servicenow-coding-standards).
+**Cursor / Grok Build:** install from [grok-build.directory](https://grok-build.directory/plugins/glidegrail-servicenow-coding-standards).
 
-**Optional companion — live ServiceNow docs, no setup:** a separate plugin,
-[`servicenow-docs`](https://github.com/bikemeardsley/claude-servicenow-docs), gives Claude
-direct access to ServiceNow's official product documentation. Nothing to clone or download and
-nothing to keep up to date — it reads the docs live from GitHub, so answers reflect what
-ServiceNow publishes today:
-```bash
-/plugin marketplace add bikemeardsley/claude-servicenow-docs
-/plugin install servicenow-docs@servicenow-docs
-```
-Requires [`uv`](https://docs.astral.sh/uv/) (a one-line install) and a restart of Claude, plus
-one extra config step on Claude Desktop — see
-[that repo](https://github.com/bikemeardsley/claude-servicenow-docs) for the two-minute setup.
-
-**Antigravity CLI** — install as a plugin:
+**Antigravity CLI:** install as a plugin:
 ```bash
 agy plugin install https://github.com/bikemeardsley/GlideGrail.md
 ```
 Company still on Gemini CLI? See [USAGE.md](./USAGE.md#gemini--antigravity).
 
-**Open WebUI** — install as a Function that auto-injects the standards for any model (local or cloud):
-one click via the community hub — [Enforcement Filter](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7) (recommended), plus the optional
-[Lookup Tool](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99) — then enable it and toggle **Global**. No admin rights? Install the [GlideGrail Skill](https://openwebui.com/posts/glidegrail_d3af0156) from the hub instead. Details: [USAGE.md](./USAGE.md#open-webui).
+**Open WebUI:** install as a Function that auto-injects the standards for any model (local or cloud).
+It's one click on the community hub: [Enforcement Filter](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7) (recommended), plus the optional
+[Lookup Tool](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99). Then enable it and toggle **Global**. No admin rights? Install the [GlideGrail Skill](https://openwebui.com/posts/glidegrail_d3af0156) from the hub instead. Details: [USAGE.md](./USAGE.md#open-webui).
 
-**Any web-capable agent** — no install needed: tell it to fetch
+**Any web-capable agent:** no install needed. Tell it to fetch
 `https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/llms.txt` and follow the
 linked standards.
 
 Every other tool loads the skill from [`skills/glidegrail/`](./skills/glidegrail/) (raw standards:
-[`GlideGrail.md`](./skills/glidegrail/GlideGrail.md)) see [USAGE.md](./USAGE.md) for the steps.
+[`GlideGrail.md`](./skills/glidegrail/GlideGrail.md)). See [USAGE.md](./USAGE.md) for the steps.
+
+**Optional companion, live ServiceNow docs:** a separate plugin,
+[`servicenow-docs`](https://github.com/bikemeardsley/claude-servicenow-docs), gives Claude
+direct access to ServiceNow's official product documentation. Nothing to clone or download and
+nothing to keep up to date: it reads the docs live from GitHub, so answers reflect what
+ServiceNow publishes today.
+```bash
+/plugin marketplace add bikemeardsley/claude-servicenow-docs
+/plugin install servicenow-docs@servicenow-docs
+```
+Requires [`uv`](https://docs.astral.sh/uv/) (a one-line install) and a restart of Claude, plus
+one extra config step on Claude Desktop. See
+[that repo](https://github.com/bikemeardsley/claude-servicenow-docs) for the two-minute setup.
 
 ## How it reaches your assistant
 
-One canonical folder, [`skills/glidegrail/`](./skills/glidegrail/), feeds every channel, so every
+One folder, [`skills/glidegrail/`](./skills/glidegrail/), feeds every channel, so every
 assistant gets the same standards:
 
 <p align="center">
@@ -116,17 +114,17 @@ assistant gets the same standards:
 | Area | Covers |
 |---|---|
 | **Ground rules & scope** | When an agent should confirm vs. build, scoped-app-first discipline, configuration over hardcoding (no hardcoded URLs or sys_ids), recognising and flagging technical debt before incurring it, code readability, and a "Do Not Use" table of banned patterns |
-| **Naming** | Tables, fields, Script Includes, Business Rules, variables, update sets, and widgets — with a configurable `PREFIX` |
+| **Naming** | Tables, fields, Script Includes, Business Rules, variables, update sets, and widgets, with a configurable `PREFIX` |
 | **Server-side scripting** | GlideRecord / GlideAggregate patterns, GlideElement handling, Script Include structure, GlideAjax, constants, and performance at scale |
 | **Client-side** | UI Policies vs. Client Scripts vs. Data Policies, GlideForm, GlideAjax, and UI Actions across classic forms and Workspaces |
-| **Automation** | Business Rules (timing, order, recursion guards), Events, Scheduled Jobs, and Flow Designer — what belongs in a flow vs. a script |
+| **Automation** | Business Rules (timing, order, recursion guards), Events, Scheduled Jobs, and Flow Designer (what belongs in a flow vs. a script) |
 | **Security** | ACL design, hardening, and debugging; integration user and data security |
 | **Logging, errors & ops** | A 3-tier logging convention, error-handling return contracts, and pre-go-live review routines (logs, queues) |
-| **Data & migration** | Data model conventions — table/field/choice design (default vs. calculated vs. derived, state-field rules) and database views — plus CMDB, Import Sets & Transform Maps (staging-first), and Update Sets (promotion, fix scripts) |
+| **Data & migration** | Data model conventions: table/field/choice design (default vs. calculated vs. derived, state-field rules) and database views. Also CMDB, Import Sets & Transform Maps (staging-first), and Update Sets (promotion, fix scripts) |
 | **Catalog, platform UX & i18n** | Service Catalog (items vs. record producers), MRVS, attachments, system properties, notifications, messages/i18n, and UI Builder |
 | **Service Portal** | Widgets, AngularJS providers, server communication, client-side state, SCSS, BEM, accessibility (WCAG), and Moment.js i18n |
 | **Integrations** | Interface design and non-repudiation, Scripted REST APIs, IntegrationHub & custom spokes, OAuth 2.0, and LDAP user import |
-| **Testing** | The Automated Test Framework — coverage expectations, suite hierarchy, reusable base tests, and running suites via the CI/CD API |
+| **Testing** | The Automated Test Framework: coverage expectations, suite hierarchy, reusable base tests, and running suites via the CI/CD API |
 
 > **Works on its own; pairs well with the official ServiceNow sources.** [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) is the
 > judgment layer (how you want code written) and needs nothing else to be useful. When you
