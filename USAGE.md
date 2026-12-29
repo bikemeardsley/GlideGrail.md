@@ -21,7 +21,7 @@ Almost every tool reduces to one of these:
 For a doc this size, a **skill** is the best home: the model reads only a short description
 until your prompt looks like ServiceNow work, then loads the full standards on demand — so it
 costs almost nothing in context until it's actually needed. The same skill works across
-Claude Code, Claude.ai, Codex, Gemini CLI, Cursor, Copilot, Cline, Roo Code, Junie, and Open WebUI.
+Claude Code, Claude.ai, Codex, Antigravity CLI, Cursor, Copilot, Cline, Roo Code, Junie, and Open WebUI.
 
 **Easiest — install as a plugin.** In **Claude Code**:
 
@@ -42,10 +42,10 @@ Updates are **not** automatic for third-party marketplaces. In Claude Code, turn
 `/plugin` → **Marketplaces → Enable auto-update**, or run `claude plugin update glidegrail@glidegrail`.
 In claude.ai, use **Check for updates** or turn on **Sync automatically** for the marketplace.
 
-**Gemini CLI — install as an extension:**
+**Antigravity CLI — install as a plugin:**
 
 ```bash
-gemini extensions install https://github.com/bikemeardsley/GlideGrail.md --auto-update
+agy plugin install https://github.com/bikemeardsley/GlideGrail.md
 ```
 
 **Any other tool — use the skill folder directly.** The skill lives at
@@ -209,19 +209,22 @@ what it writes.
   the repo and attach it to chats with the file-context picker when working on ServiceNow code.
 
 ### Gemini / Antigravity
-- **Antigravity CLI — plugin (recommended):** Antigravity replaces Gemini CLI. One command
-  installs this repo as a plugin with the skill:
+- **Antigravity CLI — plugin (recommended):** one command installs this repo as a plugin with
+  the skill:
   ```bash
   agy plugin install https://github.com/bikemeardsley/GlideGrail.md
   ```
   Already have the Gemini CLI extension? `agy plugin import gemini` converts it.
-- **Gemini CLI — extension:** one command installs this repo as an extension:
+- **Gemini CLI — extension (companies only):** Google
+  [moved free, Pro and Ultra accounts to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+  on June 18, 2026. Gemini CLI still works with a Gemini Code Assist Standard or Enterprise
+  license, or a legacy paid API or Vertex key:
   ```bash
   gemini extensions install https://github.com/bikemeardsley/GlideGrail.md --auto-update
   ```
   Gemini loads the bundled skill on demand. Without `--auto-update`, update by hand with
   `gemini extensions update glidegrail`. No build step — it's pure markdown.
-- **Gemini CLI — manual:** copy `skills/glidegrail/` to `.gemini/skills/glidegrail/`.
+- **Gemini CLI — manual (same licenses):** copy `skills/glidegrail/` to `.gemini/skills/glidegrail/`.
 - **Gemini app — Gem:** create a Gem, add *"Follow GlideGrail.md for all ServiceNow code"* to
   its instructions, and upload [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) as a
   context file.

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="./skills/glidegrail/GlideGrail.md"><img src="banner.png" alt="GlideGrail.md — ServiceNow coding standards for humans and AI agents"></a>
+  <a href="./skills/glidegrail/GlideGrail.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="banner.png"><img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/cover.gif" alt="GlideGrail: ServiceNow coding standards for humans and AI agents. A human face and a pixel face look at each other, and the space between them is a golden grail."></picture></a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 Most ServiceNow best practice material is scattered across community posts, docs, tribal
 knowledge, or just not widely known, and written to be read by a human. [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) consolidates years of experience and common rules
 into a single reference written to be consumed by a model: concrete, directive, and
-specific enough to change what your AI assistant (Claude, ChatGPT, Codex, Gemini, Copilot,
+specific enough to change what your AI assistant (Claude, ChatGPT, Codex, Gemini, Antigravity, Copilot,
 Cursor, Cline, Roo Code, JetBrains, Microsoft 365 Copilot, Open WebUI) actually produces.
 
 Equally useful as a human reference or a review checklist.
@@ -39,9 +39,16 @@ Include first in all 7 replies with GlideGrail, and in none of the 4 without it.
 
 ## Quick start
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="choose-your-agent.png">
+    <img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/choose-your-agent.gif" alt="Choose your agent: ServiceNow Build Agent, Claude, Codex, Gemini / Antigravity, Copilot, Cursor, Open WebUI, or any agent through llms.txt. They all play by the same rules.">
+  </picture>
+</p>
+
 **Setting this up in your assistant?** See [USAGE.md](./USAGE.md) for step-by-step setup for every
 tool (Claude, ChatGPT, Codex, GitHub Copilot, Microsoft 365 Copilot, Cursor, Cline, Roo Code,
-JetBrains, Gemini, Open WebUI), and which load method to use for each.
+JetBrains, Gemini, Antigravity, Open WebUI), and which load method to use for each.
 
 The quickest installs:
 
@@ -73,11 +80,7 @@ one extra config step on Claude Desktop — see
 ```bash
 agy plugin install https://github.com/bikemeardsley/GlideGrail.md
 ```
-
-**Gemini CLI** — install as an extension:
-```bash
-gemini extensions install https://github.com/bikemeardsley/GlideGrail.md --auto-update
-```
+Company still on Gemini CLI? See [USAGE.md](./USAGE.md#gemini--antigravity).
 
 **Open WebUI** — install as a Function that auto-injects the standards for any model (local or cloud):
 one click via the community hub — [Enforcement Filter](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7) (recommended), plus the optional
@@ -96,7 +99,7 @@ One canonical folder, [`skills/glidegrail/`](./skills/glidegrail/), feeds every 
 assistant gets the same standards:
 
 <p align="center">
-  <img src="distribution.png" alt="Diagram: the skills/glidegrail folder is packaged by the plugin manifests for the Claude plugin marketplace and Gemini CLI, indexed by skill directories (skills.sh, cursor.directory) for IDE agents, embedded into the Open WebUI filter and tool published on the community hub, and linked from llms.txt and AGENTS.md for any web-capable agent.">
+  <img src="distribution.png" alt="Diagram: the skills/glidegrail folder feeds six channels. The update set (one rule, eight skills) reaches ServiceNow Build Agent. The Claude marketplace plugin reaches Claude Code and claude.ai. The Antigravity plugin reaches Gemini / Antigravity. skills.sh and cursor.directory reach Codex, Cursor, Copilot, Cline, Roo Code and Junie. The Open WebUI hub (filter, tool or skill) reaches Open WebUI. llms.txt and AGENTS.md reach any agent that can read the web.">
 </p>
 
 ## What's inside
@@ -134,6 +137,13 @@ Free to use, share, and adapt, including commercially, with attribution.
 If [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md) saves you time and/or you find it useful, please give this repo a Star. You can also sponsor the project by 
 [buying me a coffee](https://buymeacoffee.com/bikemeardsley) or donating to [ALS Research](https://www.als.net/donate/) which is a cause that is very personal to me. Entirely optional, always
 appreciated!
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="start-screen.png">
+    <img src="https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/media/start-screen.gif" width="640" alt="GlideGrail start screen: a developer in a headset and hoodie and a robot face each other across a golden grail. Press start. 2 player co-op.">
+  </picture>
+</p>
 
 ---
 
