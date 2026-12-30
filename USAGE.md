@@ -44,6 +44,13 @@ Updates are **not** automatic for third-party marketplaces. In Claude Code, turn
 `/plugin` → **Marketplaces → Enable auto-update**, or run `claude plugin update glidegrail@glidegrail`.
 In claude.ai, use **Check for updates** or turn on **Sync automatically** for the marketplace.
 
+**Codex:** install as a plugin:
+
+```bash
+codex plugin marketplace add bikemeardsley/GlideGrail.md
+codex plugin add glidegrail@glidegrail
+```
+
 **Antigravity CLI:** install as a plugin:
 
 ```bash
@@ -145,7 +152,13 @@ what it writes.
   carry across every chat in the Project.
 
 ### OpenAI Codex
-- **Skill (recommended):** copy `skills/glidegrail/` to `.agents/skills/glidegrail/` in the
+- **Plugin (recommended):** two commands install this repo as a plugin with the skill:
+  ```bash
+  codex plugin marketplace add bikemeardsley/GlideGrail.md
+  codex plugin add glidegrail@glidegrail
+  ```
+  For a new release, run `codex plugin marketplace upgrade glidegrail`.
+- **Skill folder (manual):** copy `skills/glidegrail/` to `.agents/skills/glidegrail/` in the
   repo (Codex scans from the working directory up to the repo root) or `~/.agents/skills/`.
 - **`AGENTS.md` pointer:** Codex reads `AGENTS.md` at the repo root. Add a line directing it
   to [`GlideGrail.md`](./skills/glidegrail/GlideGrail.md).
