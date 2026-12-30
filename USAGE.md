@@ -253,20 +253,20 @@ Cursor became the Grok Build desktop app in November 2026. It still uses the `.c
 ### Open WebUI
 
 Open WebUI gets its own mechanism: a **Filter function** that runs in the platform's request
-pipeline, so the standards are injected automatically for **any** model you serve (local
-Ollama models, OpenRouter, anything), with no model cooperation needed.
+pipeline. Turn on its switch in a chat and the standards are added for **any** model you serve
+(local Ollama models, OpenRouter, anything), with no model cooperation needed.
 
-- **Filter for automatic enforcement (recommended; requires admin):** install
+- **Filter (recommended; requires admin):** install
   [GlideGrail ServiceNow Coding Standards Enforcement](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7)
-  from the community hub, **Enable** it,
-  toggle **Global**. It detects ServiceNow topics and injects only the relevant standards
-  sections; non-ServiceNow chats are untouched. On a ServiceNow-dedicated instance or model,
-  set the `assume_servicenow_context` valve to `true`; for small local models lower
-  `char_budget`.
+  from the community hub, **Enable** it, toggle **Global**, then turn on the GlideGrail switch
+  in a chat. It detects ServiceNow topics and adds only the relevant standards sections. To have
+  it on by default, add it under **Filters** in a model's settings and mark it as a default. On a
+  ServiceNow-dedicated instance or model, set the `assume_servicenow_context` valve to `true`;
+  for small local models lower `char_budget`. API callers list its id in `filter_ids`.
 - **Tool for on-demand lookup (optional companion):** install
   [GlideGrail ServiceNow Coding Standards Lookup](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99)
   so models with solid function-calling can pull specific sections mid-chat
-  (`get_glidegrail_guidance("acl debugging")`). Don't rely on it alone for enforcement:
+  (`get_glidegrail_guidance("acl debugging")`). Don't rely on it alone:
   many local models never call tools.
 - **No admin rights? Skill:** install the
   [GlideGrail skill](https://openwebui.com/posts/glidegrail_d3af0156) from the community hub. The model loads the standards on demand; needs native function calling.

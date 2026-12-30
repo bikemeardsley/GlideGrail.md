@@ -81,9 +81,9 @@ agy plugin install https://github.com/bikemeardsley/GlideGrail.md
 ```
 Company still on Gemini CLI? See [USAGE.md](./USAGE.md#gemini--antigravity).
 
-**Open WebUI:** install as a Function that auto-injects the standards for any model (local or cloud).
+**Open WebUI:** install a Filter that adds the standards for any model (local or cloud).
 It's one click on the community hub: [Enforcement Filter](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_enforcement_00c849c7) (recommended), plus the optional
-[Lookup Tool](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99). Then enable it and toggle **Global**. No admin rights? Install the [GlideGrail Skill](https://openwebui.com/posts/glidegrail_d3af0156) from the hub instead. Details: [USAGE.md](./USAGE.md#open-webui).
+[Lookup Tool](https://openwebui.com/posts/glidegrail_servicenow_coding_standards_lookup_871d3d99). Then enable it, toggle **Global** and turn on the GlideGrail switch in your chat. No admin rights? Install the [GlideGrail Skill](https://openwebui.com/posts/glidegrail_d3af0156) from the hub instead. Details: [USAGE.md](./USAGE.md#open-webui).
 
 **Any web-capable agent:** no install needed. Tell it to fetch
 `https://raw.githubusercontent.com/bikemeardsley/GlideGrail.md/main/llms.txt` and follow the
